@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Beasts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Pixelify+Sans:wght@400;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="vignette"></div>
+<div id="rotate">Tip: turn your phone sideways – the cards get bigger.</div>
+<div id="stageWrap">
+ <div id="stage">
+
+  <!-- ============ MAIN MENU ============ -->
+  <section class="screen active" id="scr-menu">
+   <div class="menu-top">
+    <div class="wallet"><span class="ico-star"></span><b id="m-stars">0</b></div>
+    <div class="cloud" id="m-cloud">Saved in this browser</div>
+   </div>
+   <div class="logo">
+    <div class="logo-l1">CARD</div>
+    <div class="logo-l2">BEASTS</div>
+    <div class="logo-sub">Poker · Beasts · Traps · Roguelike</div>
+   </div>
+   <div class="menu-team" id="m-team"></div>
+   <div class="menu-btns">
+    <button class="btn big red" data-go="modes">Play</button>
+    <button class="btn big blue" data-go="collection">Collection</button>
+    <button class="btn big gold" data-go="packs">Booster Packs</button>
+    <button class="btn big green advent-btn" data-go="advent">Advent Calendar <span class="badge" id="m-adv-badge">!</span></button>
+    <div class="row2">
+     <button class="btn mid" data-go="quests">Quests <span class="badge" id="m-q-badge"></span></button>
+     <button class="btn mid" data-go="howto">How to play</button>
+     <button class="btn mid" data-go="settings">Settings</button>
+    </div>
+   </div>
+  </section>
+
+  <!-- ============ MODES ============ -->
+  <section class="screen" id="scr-modes">
+   <button class="btn back" data-go="menu">Back</button>
+   <h1 class="scr-title">Choose a mode</h1>
+   <div class="modes" id="modes"></div>
+   <div class="team-pick">
+    <div class="tp-label">Hero<small>click to choose</small></div>
+    <div class="tp-heroes" id="tp-heroes"></div>
+    <div class="tp-label">Companions<small>pick 3 Beasts</small></div>
+    <div class="tp-slots" id="tp-slots"></div>
+    <div class="tp-list" id="tp-list"></div>
+   </div>
+  </section>
+
+  <!-- ============ JOURNEY MAP ============ -->
+  <section class="screen" id="scr-map">
+   <div class="map-wrap"><div class="map-title" id="map-title"></div><div class="map" id="map"></div></div>
+   <aside class="run-side panel" id="run-side"></aside>
+  </section>
+
+  <!-- ============ COLLECTION ============ -->
+  <section class="screen" id="scr-collection">
+   <button class="btn back" data-go="menu">Back</button>
+   <h1 class="scr-title">Collection <small id="col-count"></small></h1>
+   <div class="tabs" id="col-tabs">
+    <button class="tab on" data-tab="heroes">Heroes</button>
+    <button class="tab" data-tab="beasts">Beasts</button>
+    <button class="tab" data-tab="jokers">Artifacts</button>
+    <button class="tab" data-tab="magic">Magic</button>
+    <button class="tab" data-tab="backs">Card backs</button>
+    <button class="tab" data-tab="tables">Tables</button>
+   </div>
+   <div class="col-body" id="col-body"></div>
+   <div class="col-detail" id="col-detail"></div>
+  </section>
+
+  <!-- ============ BOOSTERS ============ -->
+  <section class="screen" id="scr-packs">
+   <button class="btn back" data-go="menu">Back</button>
+   <div class="wallet tr"><span class="ico-star"></span><b class="w-stars">0</b></div>
+   <h1 class="scr-title">Booster Shop</h1>
+   <div class="packs" id="packs"></div>
+  </section>
+
+  <!-- ============ ADVENT ============ -->
+  <section class="screen" id="scr-advent">
+   <canvas id="snow"></canvas>
+   <button class="btn back" data-go="menu">Back</button>
+   <div class="wallet tr"><span class="ico-star"></span><b class="w-stars">0</b></div>
+   <div class="adv-head">
+    <h1 class="scr-title adv-title">Advent Calendar</h1>
+    <div class="adv-info" id="adv-info"></div>
+   </div>
+   <div class="adv-house" id="adv-house"></div>
+  </section>
+
+  <!-- ============ QUESTS ============ -->
+  <section class="screen" id="scr-quests">
+   <button class="btn back" data-go="menu">Back</button>
+   <h1 class="scr-title">Daily Quests</h1>
+   <p class="scr-sub">Three new quests every day. Complete them in matches and collect your stars here.</p>
+   <div class="quests" id="quests"></div>
+   <div class="stats" id="stats"></div>
+  </section>
+
+  <!-- ============ HOW TO ============ -->
+  <section class="screen" id="scr-howto">
+   <button class="btn back" data-go="menu">Back</button>
+   <h1 class="scr-title">How to play</h1>
+   <div class="howto" id="howto"></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="screen" id="scr-settings">
+   <button class="btn back" data-go="menu">Back</button>
+   <h1 class="scr-title">Settings</h1>
+   <div class="settings" id="settings"></div>
+  </section>
+
+  <!-- ============ ONLINE LOBBY ============ -->
+  <section class="screen" id="scr-online">
+   <button class="btn back" data-go="modes">Back</button>
+   <h1 class="scr-title">Online Match</h1>
+   <div class="online" id="online"></div>
+  </section>
+
+  <!-- ============ MATCH (Balatro layout) ============ -->
+  <section class="screen" id="scr-match">
+   <aside class="bside">
+    <div class="bs-title" id="s-mode">Battle</div>
+    <div class="bs-enemy">
+     <div class="bs-vs">VS</div>
+     <div class="bs-en" id="bs-en"></div>
+     <div class="intent" id="intent"></div>
+     <div class="bs-ej"><div class="jokers opp" id="opp-jokers"></div></div>
+    </div>
+    <div class="scorebar" id="scorebar">
+     <div class="hand-name" id="s-hand">Pick cards</div>
+     <div class="hand-lvl" id="s-lvl"></div>
+     <div class="cxm"><div class="chips" id="s-chips">0</div><span class="x">×</span><div class="mult" id="s-mult">0</div></div>
+     <div class="total" id="s-total"></div>
+    </div>
+    <div class="bs-grid">
+     <div class="bs-cell en" data-tipk="energy"><small>Energy</small><div class="eorb" id="eorb"><b id="e-n">3</b><small id="e-max">/3</small></div></div>
+     <div class="bs-cell di"><small>Discards</small><b id="disc-n">3</b></div>
+     <div class="bs-cell co" data-tipk="coins"><small>Coins</small><b>$<span id="coin-n">0</span></b></div>
+     <div class="bs-cell"><small>Round</small><b id="s-round">1</b></div>
+     <div class="bs-cell"><small>Damage</small><b id="s-dmgmul">×1</b></div>
+     <div class="bs-cell tchart"><small>Types</small><div class="type-chart" id="type-chart"></div></div>
+    </div>
+    <div class="bs-tray"><div class="tray-l">Companions <small>click to summon</small></div><div class="tray" id="tray"></div></div>
+    <div class="bs-btns"><button class="btn small" id="b-help">Help</button><button class="btn small red" id="b-menu">Give up</button></div>
+    <div id="tb-hero" style="display:none"></div>
+   </aside>
+   <div class="toprow">
+    <div class="jzone"><div class="jokers me" id="me-jokers"></div><div class="zlabel">Artifacts</div></div>
+    <div class="czone"><div class="magic" id="me-magic"></div><div class="zlabel">Spells &amp; items</div></div>
+   </div>
+   <div class="arena" id="arena">
+    <div class="scene" id="scene"></div><div id="fieldslot"></div>
+    <div class="side-me"><div class="hero-slot me" id="hero-me"></div><div class="comp-slots me" id="comps-me"></div><div class="hpbox me" id="hp-me"></div></div>
+    <div class="side-opp"><div class="hero-slot opp" id="hero-opp"></div><div class="comp-slots opp" id="comps-opp"></div><div class="hpbox opp" id="hp-opp"></div></div>
+    <div class="banner" id="banner"></div>
+   </div>
+   <div class="handbar">
+    <div class="stance" id="stance">
+     <button class="st on" id="st-atk"><svg viewBox="0 0 24 24"><path d="M3 21l3-1 9-9-2-2-9 9zM14 4l6 6 2-2-1-5-5-1z" fill="currentColor"/></svg>Attack</button>
+     <button class="st" id="st-def"><svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 6-4 9.5-8 11-4-1.5-8-5-8-11V5z" fill="currentColor"/></svg>Defend</button>
+    </div>
+    <button class="btn act blue" id="b-play">Play Hand</button>
+    <div class="sortbox"><small>Sort hand</small><div><button class="btn tiny" id="b-sort-r">Rank</button><button class="btn tiny" id="b-sort-s">Element</button></div></div>
+    <button class="btn act red" id="b-disc">Discard</button>
+    <button class="btn tiny hint" id="b-hint">Hint</button>
+   </div>
+   <div class="deckpile" id="deckpile"><div class="cardback"><div class="bk-emb"></div></div><span id="deck-n">52</span></div>
+   <div class="traps me" id="me-traps" style="display:none"></div>
+   <div id="cardlayer"></div>
+   <div id="popup" class="popup"></div>
+   <div class="shop" id="shop"></div>
+   <div id="cover" class="cover"></div>
+  </section>
+
+  <div id="tip" class="tip"></div>
+  <div id="runshop" class="runshop"></div>
+  <div id="crt" class="crt"></div>
+  <div id="modal" class="modal"></div>
+  <div id="toast" class="toast"></div>
+ </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="el0" viewBox="0 0 24 24"><path d="M12 1.5c1 3.6 5.5 6 5.5 11.2A5.6 5.6 0 0 1 12 18.4a5.6 5.6 0 0 1-5.5-5.7c0-2.6 1.4-4.2 2.6-5.4.2 1.8 1 2.9 2 3.3-.6-3.1.2-6.2.9-9.1z" fill="currentColor"/><path d="M12 22.5c-2.6 0-4.4-1.8-4.4-4.1 0-2 1.3-3 2.3-4 .2 1.3.9 2 1.6 2.2-.3-1.7.3-3.3 1.2-4.6 1 2 3.7 3.4 3.7 6.4 0 2.3-1.8 4.1-4.4 4.1z" fill="currentColor" opacity=".55"/></symbol>
+  <symbol id="el1" viewBox="0 0 24 24"><path d="M12 1.5C9 6.4 4.8 10.6 4.8 15.2A7.2 7.2 0 0 0 12 22.5a7.2 7.2 0 0 0 7.2-7.3C19.2 10.6 15 6.4 12 1.5z" fill="currentColor"/><path d="M8.6 14.8a3.6 3.6 0 0 0 3.2 4.1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".75"/></symbol>
+  <symbol id="el2" viewBox="0 0 24 24"><path d="M20.5 2.5C10 2.6 4 7.6 4 14.2c0 2.3.8 4.2 2 5.6l-2.3 2.6 1.4 1.1 2.3-2.6c1.4 1 3 1.4 4.6 1.4 6.6 0 9.1-7.3 8.5-19.8z" fill="currentColor"/><path d="M7.5 19.3C10 14.6 13 10.6 16.8 6.8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></symbol>
+  <symbol id="el3" viewBox="0 0 24 24"><path d="M14.2 1 4 13.6h6.4L8.6 23 20 9.6h-6.6z" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .8-5.2 4.8 1.4 6.9L12 17.2l-6.2 3.5 1.4-6.9L2 9l7-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="12" r="6.8" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="2"/><path d="M12 7.5v9M9.6 9.6h4.2a1.6 1.6 0 0 1 0 3.2h-3.6a1.6 1.6 0 0 0 0 3.2h4.2" stroke="#000" stroke-opacity=".35" stroke-width="1.8" fill="none"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 1 5 14h6l-1.5 9L19 10h-6z" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3.2C20.5 15.7 12 21 12 21z" fill="currentColor"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3 1.4-1.4L21 9l-5.6 5.4L14 13l3-3H4zM20 16H7l3 3-1.4 1.4L3 15l5.6-5.4L10 11l-3 3h13z" fill="currentColor"/></symbol>
+ </defs>
+</svg>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="engine.js"></script>
+<script src="fx.js"></script>
+<script src="pixel.js"></script>
+<script src="game.js"></script>
+<script src="shop.js"></script>
+<script src="i18n.js"></script>
+<script src="meta.js"></script>
+<script src="journey.js"></script>
+</body>
+</html>
